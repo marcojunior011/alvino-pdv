@@ -1,0 +1,135 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Alvino PDV</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+
+        <div class="brand-mark brand-mark-login">
+            <img id="loginStoreLogo" src="assets/alvino-pdv-logo.png" alt="Alvino PDV">
+            <span id="loginStoreInitial" hidden>A</span>
+        </div>
+
+        <h1 id="loginStoreName">Alvino PDV</h1>
+
+        <p class="muted">Gestão simples para o seu mercado</p>
+
+        <label>
+            Usuário
+            <input id="loginUser" autocomplete="username" value="" required>
+        </label>
+
+        <label>
+            Senha
+            <input id="loginPass" type="password" autocomplete="current-password" value="" required>
+        </label>
+
+        <button class="primary full">Entrar</button>
+
+        <small class="muted">Use seu usuário cadastrado no sistema.</small>
+
+        <p id="loginError" class="error"></p>
+
+    </form>
+</div>
+
+<div id="appView" class="app hidden">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-mark small brand-mark-header">
+                <img id="headerStoreLogo" src="assets/alvino-pdv-logo.png" alt="Alvino PDV">
+                <span id="headerStoreInitial" hidden>A</span>
+            </span>
+
+            <b id="headerStoreName">Loja</b>
+        </div>
+
+        <nav>
+            <button data-page="dashboard" class="nav active">
+                ▦ <span>Visão geral</span>
+            </button>
+
+            <button data-page="pos" class="nav">
+                ▣ <span>Frente de caixa</span>
+            </button>
+
+            <button data-page="products" class="nav">
+                ▤ <span>Produtos</span>
+            </button>
+
+            <button data-page="lots" class="nav">
+                ◷ <span>Lotes e vencimentos</span>
+            </button>
+
+            <button data-page="sales" class="nav">
+                ▥ <span>Vendas</span>
+            </button>
+
+            <button data-page="clients" class="nav">
+                ♙ <span>Clientes</span>
+            </button>
+
+            <button data-page="reports" class="nav">
+                ◷ <span>Relatórios</span>
+            </button>
+
+            <button data-page="settings" class="nav">
+                ⚙ <span>Configurações</span>
+            </button>
+        </nav>
+
+        <div class="side-bottom">
+            <span id="userLabel">Administrador</span>
+            <button id="logoutBtn" class="logout">Sair ↗</button>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <div class="eyebrow">PAINEL DE CONTROLE</div>
+                <h2 id="pageTitle">Visão geral</h2>
+            </div>
+
+            <div class="top-actions">
+                <button id="teamBell" class="icon-btn" type="button" style="display:none;position:relative" aria-label="Mensagens da equipe" title="Mensagens da equipe">🔔 <span id="teamBellCount" style="display:none;position:absolute;top:-4px;right:-4px;background:#dc2626;color:white;border-radius:99px;font-size:10px;padding:2px 5px">0</span></button>
+                <span class="status-dot"></span>
+                <span>Banco de dados conectado</span>
+                <button id="mobileMenu" class="icon-btn">☰</button>
+            </div>
+
+        </header>
+
+        <section id="pageContent"></section>
+        <div id="teamMessageHost"></div>
+
+        <footer>
+            <span id="footerStoreName">Alvino PDV</span>
+            <span>•</span>
+            Seus dados são armazenados no banco de dados.
+        </footer>
+
+    </main>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="api-client.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
