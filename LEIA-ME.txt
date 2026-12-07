@@ -1,0 +1,87 @@
+ALVINO PDV PARA WINDOWS  -  VERSAO 0.1 (primeiro marco)
+=========================================================
+
+O QUE E
+Aplicativo de Windows que abre o Alvino PDV em uma janela propria e guarda os
+dados em um arquivo no proprio computador (SQLite). Nao precisa de internet,
+hospedagem nem MySQL.
+
+COMO GERAR O INSTALADOR (NO PC COM WINDOWS)
+1. Instale o Node.js, versao LTS: https://nodejs.org
+2. Extraia este ZIP em uma pasta, por exemplo C:\alvino-desktop
+3. De dois cliques em  compilar.bat
+   (ele instala as dependencias e gera o instalador; a primeira vez demora)
+4. O instalador "Alvino PDV Setup 0.1.0.exe" aparece na pasta  dist
+
+PARA APENAS TESTAR, SEM INSTALAR
+De dois cliques em  testar.bat  (abre o aplicativo direto).
+Dentro do app, a tecla F12 abre o console para ver erros.
+
+GERAR O INSTALADOR PELO CELULAR (SEM PC)
+Nao existe app de Android que gere instalador de Windows. O caminho e usar o
+GitHub, que compila em um computador Windows na nuvem (gratis):
+1. Crie uma conta e um repositorio em github.com
+2. Envie TODOS os arquivos desta pasta, inclusive a pasta oculta .github
+   (pelo site, e mais facil pelo computador; no celular, use o modo "Desktop site")
+3. Abra a aba Actions > "Gerar instalador do Windows" > Run workflow
+4. Quando terminar, baixe o arquivo "Alvino-PDV-instalador" na mesma pagina
+
+ONDE FICAM OS DADOS
+C:\Users\<usuario>\AppData\Roaming\Alvino PDV\Dados\alvino.db
+- Menu Arquivo > Fazer copia de seguranca: salva uma copia do banco.
+- Menu Arquivo > Abrir pasta dos dados: abre a pasta acima.
+- Desinstalar o programa NAO apaga essa pasta.
+
+PRIMEIRO ACESSO
+O aplicativo cria o usuario "admin" com uma senha aleatoria e mostra na tela
+uma unica vez. Anote. Se perder: Arquivo > Redefinir senha do administrador.
+
+O QUE JA FUNCIONA NESTA VERSAO
+- Abrir o app, login e saida, perfis e permissoes
+- Visao geral (painel) e configuracoes da loja (nome e logotipo)
+- Banco local com versao e atualizacao automatica
+- Copia de seguranca e instalador
+
+O QUE AINDA FALTA (PROXIMAS ETAPAS)
+Produtos, Lotes e vencimentos, Frente de caixa/Vendas, Clientes, Relatorios,
+Usuarios, Mensagens e Backup do sistema antigo. Essas telas avisam que ainda nao
+estao disponiveis. Depois: importar os dados que estao no MySQL da hospedagem.
+O administrador geral e o multi-loja nao entram nesta versao (uma loja por PC).
+
+OBSERVACOES
+- Um computador = um banco. Para usar em varios caixas ao mesmo tempo, seria
+  preciso outro modelo (servidor na rede).
+- O Windows pode mostrar "O Windows protegeu o seu PC" ao instalar, porque o
+  instalador nao tem assinatura digital paga. Clique em "Mais informacoes" >
+  "Executar assim mesmo". Para vender para clientes, vale assinar o instalador.
+- Sem internet a fonte DM Sans nao carrega e o texto usa uma fonte parecida.
+
+
+ATUALIZACOES AUTOMATICAS
+O programa procura atualizacoes ao abrir e a cada 4 horas (precisa de internet so
+nessa hora). Quando acha, baixa sozinho e pergunta "Reiniciar agora" ou "Depois".
+Se escolher "Depois", instala quando o programa for fechado. Os dados nao sao
+apagados. Se a atualizacao mudar o banco, o programa guarda antes uma copia em
+...\Alvino PDV\Dados\backups (as 10 mais recentes). Tambem ha o menu
+Arquivo > Verificar atualizacoes.
+
+CONFIGURAR UMA VEZ (antes de gerar o primeiro instalador)
+1. No arquivo package.json, troque SEU-USUARIO-DO-GITHUB pelo seu usuario do
+   GitHub (e "alvino-pdv" pelo nome do seu repositorio, se for outro).
+2. O repositorio precisa ser PUBLICO (e assim que o programa baixa a atualizacao
+   sem guardar nenhuma senha dentro dele).
+3. No GitHub: Settings > Actions > General > Workflow permissions >
+   "Read and write permissions" > Save.
+4. Gere a primeira versao (0.1.0) e instale no computador da loja. Ela precisa
+   ser instalada UMA vez na mao; as proximas chegam sozinhas.
+
+COMO ENVIAR UMA ATUALIZACAO PELO CELULAR
+1. Abra github.com no Chrome, menu (3 pontos) > "Site para computador".
+2. Entre na pasta do arquivo que mudou e troque o arquivo: "Add file" >
+   "Upload files" (ou abra o arquivo, toque no lapis e cole o novo conteudo).
+   Toque em "Commit changes".
+3. Aba Actions > "Publicar atualizacao" > "Run workflow", digite a nova versao
+   (ex.: 0.1.1) e confirme.
+4. Em uns 5 a 10 minutos o instalador novo aparece em "Releases" e os
+   computadores que tiverem o programa instalado recebem a atualizacao.
+Dica: use sempre um numero de versao maior que o anterior.
