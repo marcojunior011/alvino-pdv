@@ -1,0 +1,29 @@
+name: Publicar atualizacao
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Numero da nova versao (ex.: 0.2.0). Sempre maior que a anterior.'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Definir a versao
+        env:
+          VERSAO: ${{ inputs.versao }}
+        run: npm version $env:VERSAO --no-git-tag-version --allow-same-version
+      - run: npm install
+      - name: Gerar e publicar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win nsis --x64 --publish always
