@@ -777,7 +777,7 @@ async function lotsPage(c) {
           </div>
           ${vencidos || proximos ? `<div class="expiry-alert ${vencidos ? 'has-expired' : ''}"><strong>${vencidos ? 'Atenção: há produtos vencidos!' : 'Atenção: há produtos próximos do vencimento.'}</strong><span>${vencidos} lote(s) vencido(s) e ${proximos} lote(s) vencendo em até 30 dias. Confira a lista abaixo.</span></div>` : `<div class="expiry-alert is-clear"><strong>Validades em dia</strong><span>Não há lotes vencidos ou próximos do vencimento.</span></div>`}
           <div class="panel" style="margin-top:16px">
-            <div class="panel-head"><h3>Registrar lote para controle</h3><span class="muted-small">Este cadastro é apenas para acompanhar vencimentos; não altera o estoque de vendas</span></div>
+            <div class="panel-head"><h3>Registrar lote para controle</h3><span class="muted-small">A entrada do lote soma ao estoque vendável; vendas e descartes atualizam automaticamente o saldo</span></div>
             <form id="lotForm">
               <div class="form-grid">
                 <label class="field">Produto<select id="lotProduct" required>${options}</select></label>
@@ -1189,7 +1189,7 @@ async function reportsPage(c) {
             <div class="panel">
                 <div class="panel-head">
                     <h3>Relatórios de vendas</h3>
-                    <span class="muted-small">Dados do MySQL</span>
+                    <span class="muted-small">Dados locais do SQLite</span>
                 </div>
 
                 <div class="form-grid">
