@@ -231,6 +231,10 @@ function iniciarServidor({ db, pastaFront }) {
       }
     });
 
+    /* ---------- rotas operacionais SQLite ---------- */
+    const { registrarRotasOperacionais } = require('./operational-routes');
+    registrarRotasOperacionais(app, { db, usuarioAtual, temPermissao, responder });
+
     /* ---------- módulos ainda não migrados ---------- */
     app.all('/api/*', (req, res) => {
       if (!usuarioAtual(req, res)) return;
