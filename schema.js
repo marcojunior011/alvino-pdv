@@ -20,6 +20,7 @@ const MIGRACOES = [
   CREATE INDEX idx_produtos_nome_loja ON produtos(loja_id, nome COLLATE NOCASE);
   ALTER TABLE vendas ADD COLUMN subtotal REAL NOT NULL DEFAULT 0;
   ALTER TABLE vendas ADD COLUMN desconto REAL NOT NULL DEFAULT 0;
+  UPDATE vendas SET subtotal=total WHERE subtotal=0 AND total<>0;
   ALTER TABLE vendas ADD COLUMN cliente_id INTEGER;
   ALTER TABLE vendas ADD COLUMN valor_fiado REAL NOT NULL DEFAULT 0;
   ALTER TABLE vendas ADD COLUMN criada_por INTEGER;
