@@ -33,6 +33,7 @@
       "main.js",
       "server.js",
       "db.js",
+      "operational-routes.js",
       "schema.js",
       "renderer/**/*",
       "build/icon.png"
