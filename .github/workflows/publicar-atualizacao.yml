@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       versao:
-        description: 'Numero da nova versao (ex.: 0.2.0). Sempre maior que a anterior.'
+        description: 'Numero da nova versao (ex.: 0.1.1). Deve ser maior que a versao atual.'
         required: true
+        type: string
 
 permissions:
   contents: write
@@ -18,12 +19,38 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Validar nova versao
+        shell: pwsh
+        env:
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          $atual = node -p "require('./package.json').version"
+          try {
+            $novaVersao = [version]$env:VERSAO
+            $versaoAtual = [version]$atual
+          } catch {
+            throw "Versao invalida. Informe no formato X.Y.Z, por exemplo 0.1.1."
+          }
+          if ($novaVersao -le $versaoAtual) {
+            throw "A nova versao ($env:VERSAO) precisa ser maior que a atual ($atual)."
+          }
       - name: Definir a versao
         env:
           VERSAO: ${{ inputs.versao }}
-        run: npm version $env:VERSAO --no-git-tag-version --allow-same-version
-      - run: npm install
-      - name: Gerar e publicar
+        run: npm version $env:VERSAO --no-git-tag-version
+      - name: Instalar dependencias
+        run: npm install
+      - name: Gerar e publicar atualizacao
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --win nsis --x64 --publish always
+      - name: Guardar copia dos arquivos publicados
+        uses: actions/upload-artifact@v4
+        with:
+          name: Alvino-PDV-atualizacao-${{ inputs.versao }}
+          path: |
+            dist/*.exe
+            dist/*.yml
+            dist/*.blockmap
+          if-no-files-found: error
+          retention-days: 30
