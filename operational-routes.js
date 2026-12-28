@@ -11,7 +11,9 @@ function registrarRotasOperacionais(app, ctx) {
     const c = col(p.unidade_venda);
     const e = db.prepare('SELECT COALESCE(' + c + ',0) q FROM estoque WHERE loja_id=? AND produto_id=?').get(loja, p.id);
     const stock = shown(p.unidade_venda, e ? e.q : 0);
-    return { id:Number(p.id), name:p.nome, ean:p.ean||'', sku:p.sku||'', unit:p.unidade_venda, price:Number(p.preco), cost:Number(p.custo), stock, stock_vendavel:stock };
+    const vencido = db.prepare("SELECT COALESCE(SUM(quantidade),0) q FROM lotes WHERE loja_id=? AND produto_id=? AND data_vencimento<date('now','localtime')").get(loja,p.id);
+    const stockSellable = Math.max(0, stock - Number(vencido.q || 0));
+    return { id:Number(p.id), name:p.nome, ean:p.ean||'', sku:p.sku||'', unit:p.unidade_venda, price:Number(p.preco), cost:Number(p.custo), stock, stock_vendavel:stockSellable };
   }
 
   app.get('/api/produtos.php', (req,res) => {
